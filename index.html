@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <!-- <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script> -->
+    <style>
+       .container{
+        display: grid;
+        grid-template-columns: repeat(3,auto);
+        /* background-color: aqua; */
+        width: 90%;
+        margin: auto;
+        gap: 10px;
+       }
+       .container>div{
+        /* border: 1px solid; */
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        align-items: center;
+        padding: 20px;
+        border-radius: 40px;
+       }
+       .container>div button{
+        width: 100%;
+        padding: 10px;
+        background-color: tan;
+        border: none;
+        border-radius: 10px;
+       }
+       .container>div button:hover{
+         background-color: rgb(206, 145, 65);
+         color: white;
+       }
+
+       @media only screen and (max-width:762px){
+        .container{
+    
+           grid-template-columns: repeat(2,auto);
+          }
+    }
+       @media only screen and (max-width:382px){
+        .container{
+    
+           grid-template-columns: repeat(1,auto);
+          }
+    }
+    </style>
+</head>
+
+<body>
+    <h1>THis is Home page</h1>
+
+    <div class="container">
+      
+    </div>
+    
+
+    <script>
+
+            //api -->   https://dummyjson.com/products  --> http network request --> fetch method
+
+            // let ans = fetch('https://dummyjson.com/products'); //return promise
+            
+            // ans.then((x)=>x.json()) .then((x)=>console.log(x))
+            // .catch((x)=>console.log(x))
+
+            // async / await
+
+            let bodyTag = document.querySelector('body');
+            console.log(bodyTag)
+
+            let containerTag = document.querySelector('.container')
+
+           async function xyz(){
+                let res = await fetch('https://dummyjson.com/products')
+                let data = await res.json();
+                console.log(data);  // {}
+                console.log(data.products)  // [ {}, {}, {}, {} , .....30]
+
+                console.log(data.products)
+
+                for(let i=0; i<data.products.length; i++){
+                    // // console.log(data.products[i]);  // {}
+                    // console.log(data.products[i].title) // Essence Mascara Lash Princess
+                    // // bodyTag.innerHTML = data.products[i].title
+                    // // bodyTag.append(data.products[i].title)
+
+                    // create tags 
+                    let divTag = document.createElement('div');
+                    let imageTag = document.createElement('img');
+                    let titleTag = document.createElement('p');
+                    let btnTag = document.createElement('button');
+                    
+
+                    // write inside tags
+
+                    titleTag.innerHTML = data.products[i].title
+                    imageTag.src = data.products[i].thumbnail;
+                    btnTag.innerHTML = 'View Product'
+
+
+                    divTag.append(imageTag, titleTag, btnTag)
+                    containerTag.append(divTag)
+
+
+                    btnTag.onclick = ()=>{
+                        console.log(data.products[i])
+                        console.log(i)
+                        localStorage.setItem('product', JSON.stringify(data.products[i]))
+                        window.location.href = 'viewDetails.html'
+                    }
+
+                }
+            }
+            xyz()
+    
+    </script>
+</body>
+</html>
