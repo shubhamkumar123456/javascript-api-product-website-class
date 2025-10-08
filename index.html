@@ -1,20 +1,20 @@
 <!DOCTYPE html>
 <html lang="en">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Document</title>
-    <!-- <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script> -->
+    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
     <style>
-       .container{
+      .container {
         display: grid;
-        grid-template-columns: repeat(3,auto);
+        grid-template-columns: repeat(3, auto);
         /* background-color: aqua; */
         width: 90%;
-        margin: auto;
+        /* margin: auto; */
         gap: 10px;
-       }
-       .container>div{
+      }
+      .container > div {
         /* border: 1px solid; */
         display: flex;
         flex-direction: column;
@@ -22,101 +22,136 @@
         align-items: center;
         padding: 20px;
         border-radius: 40px;
-       }
-       .container>div button{
+      }
+      .container > div button {
         width: 100%;
         padding: 10px;
         background-color: tan;
         border: none;
         border-radius: 10px;
-       }
-       .container>div button:hover{
-         background-color: rgb(206, 145, 65);
-         color: white;
-       }
+      }
+      .container > div button:hover {
+        background-color: rgb(206, 145, 65);
+        color: white;
+      }
 
-       @media only screen and (max-width:762px){
-        .container{
-    
-           grid-template-columns: repeat(2,auto);
-          }
-    }
-       @media only screen and (max-width:382px){
-        .container{
-    
-           grid-template-columns: repeat(1,auto);
-          }
-    }
+      @media only screen and (max-width: 762px) {
+        .container {
+          grid-template-columns: repeat(2, auto);
+        }
+      }
+      @media only screen and (max-width: 382px) {
+        .container {
+          grid-template-columns: repeat(1, auto);
+        }
+      }
     </style>
-</head>
+  </head>
 
-<body>
-    <h1>THis is Home page</h1>
-
-    <div class="container">
-      
-    </div>
+  <body>
     
+    <nav  class="h-[60px] text-white w-full bg-gray-900 flex justify-between items-center px-6">
+        <h1 class="font-semibold text-white text-xl">E-commerce</h1>
+
+        <div class="flex items-center relative">
+            <input  type="text" class="border w-[300px] px-3 py-2 rounded-md" placeholder="search products...">
+
+            <svg onclick="getSearch()"  class="absolute right-2 w-6 h-6 text-gray-800 dark:text-white" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="24" height="24" fill="none" viewBox="0 0 24 24">
+  <path stroke="currentColor" stroke-linecap="round" stroke-width="2" d="m21 21-3.5-3.5M17 10a7 7 0 1 1-14 0 7 7 0 0 1 14 0Z"/>
+</svg>
+
+        </div>
+
+        <ul class="flex gap-6 justify-center items-center">
+           
+            
+            <li>Home</li>
+            <li>About</li>
+            <li>Contact Us</li>
+            <li onclick="handleLogOut()" class="bg-green-900 rounded-md px-2 py-1 hover:bg-green-700">Logout</li>
+        </ul>
+
+    </nav>
+
+    <div class="container mt-[80px] mx-auto"></div>
 
     <script>
+        let searchInput = document.querySelector('input')
+      let loginUser = JSON.parse(localStorage.getItem("login"));
 
-            //api -->   https://dummyjson.com/products  --> http network request --> fetch method
+      console.log(loginUser); //
 
-            // let ans = fetch('https://dummyjson.com/products'); //return promise
-            
-            // ans.then((x)=>x.json()) .then((x)=>console.log(x))
-            // .catch((x)=>console.log(x))
+      if (!loginUser) {
+        window.location.href = "login.html";
+      }
 
-            // async / await
+      //api -->   https://dummyjson.com/products  --> http network request --> fetch method
 
-            let bodyTag = document.querySelector('body');
-            console.log(bodyTag)
+      // let ans = fetch('https://dummyjson.com/products'); //return promise
 
-            let containerTag = document.querySelector('.container')
+      // ans.then((x)=>x.json()) .then((x)=>console.log(x))
+      // .catch((x)=>console.log(x))
 
-           async function xyz(){
-                let res = await fetch('https://dummyjson.com/products')
-                let data = await res.json();
-                console.log(data);  // {}
-                console.log(data.products)  // [ {}, {}, {}, {} , .....30]
+      // async / await
 
-                console.log(data.products)
+      let bodyTag = document.querySelector("body");
+      console.log(bodyTag);
 
-                for(let i=0; i<data.products.length; i++){
-                    // // console.log(data.products[i]);  // {}
-                    // console.log(data.products[i].title) // Essence Mascara Lash Princess
-                    // // bodyTag.innerHTML = data.products[i].title
-                    // // bodyTag.append(data.products[i].title)
+      let containerTag = document.querySelector(".container");
 
-                    // create tags 
-                    let divTag = document.createElement('div');
-                    let imageTag = document.createElement('img');
-                    let titleTag = document.createElement('p');
-                    let btnTag = document.createElement('button');
-                    
+      
+      async function xyz() {
+        let res = await fetch("https://dummyjson.com/products?limit=0");
+         data = await res.json();
+        console.log(data); // {}
+        console.log(data.products); // [ {}, {}, {}, {} , .....30]
 
-                    // write inside tags
+        console.log(data.products);
 
-                    titleTag.innerHTML = data.products[i].title
-                    imageTag.src = data.products[i].thumbnail;
-                    btnTag.innerHTML = 'View Product'
+        for (let i = 0; i < data.products.length; i++) {
+          // // console.log(data.products[i]);  // {}
+          // console.log(data.products[i].title) // Essence Mascara Lash Princess
+          // // bodyTag.innerHTML = data.products[i].title
+          // // bodyTag.append(data.products[i].title)
+
+          // create tags
+          let divTag = document.createElement("div");
+          let imageTag = document.createElement("img");
+          let titleTag = document.createElement("p");
+          let btnTag = document.createElement("button");
+
+          // write inside tags
+
+          titleTag.innerHTML = data.products[i].title;
+          imageTag.src = data.products[i].thumbnail;
+          btnTag.innerHTML = "View Product";
+
+          divTag.append(imageTag, titleTag, btnTag);
+          containerTag.append(divTag);
+
+          btnTag.onclick = () => {
+            console.log(data.products[i]);
+            console.log(i);
+            localStorage.setItem("product", JSON.stringify(data.products[i]));
+            window.location.href = "viewDetails.html";
+          };
+        }
+      }
+      xyz();
 
 
-                    divTag.append(imageTag, titleTag, btnTag)
-                    containerTag.append(divTag)
+
+      function handleLogOut(){
+        localStorage.removeItem('login');
+        window.location.href = "login.html"
+      }
 
 
-                    btnTag.onclick = ()=>{
-                        console.log(data.products[i])
-                        console.log(i)
-                        localStorage.setItem('product', JSON.stringify(data.products[i]))
-                        window.location.href = 'viewDetails.html'
-                    }
-
-                }
-            }
-            xyz()
-    
+      function getSearch(){
+        // console.log("hello")
+        let value = searchInput.value;
+        console.log(value)
+      }
     </script>
-</body>
+  </body>
 </html>

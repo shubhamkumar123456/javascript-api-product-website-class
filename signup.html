@@ -7,6 +7,19 @@
     <title>Document</title>
 </head>
 <body>
+	 <nav  class="h-[60px] fixed top-0 text-white w-full bg-gray-900 flex justify-between items-center px-6">
+        <h1 class="font-semibold text-white text-xl">E-commerce</h1>
+
+       
+
+        <ul class="flex gap-6 justify-center items-center">
+            <li onclick="handleLogin()" class="bg-green-900 rounded-md px-2 py-1 hover:bg-green-700">Login</li>
+          
+            <li onclick="handleSignup()" class="bg-blue-900 rounded-md px-2 py-1 hover:bg-blue-700">SignUp</li>
+         
+        </ul>
+
+    </nav>
     	<div class="container mx-auto">
 			<div class="flex justify-center px-6 my-12">
 				<!-- Row -->
@@ -137,6 +150,15 @@
 
 
             }
+
+
+			function handleLogin(){
+				window.location.href = 'login.html'
+			}
+
+			function handleSignup(){
+				window.location.href = 'signup.html'
+			}
         </script>
 </body>
 </html>
